@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energia.IA — Planos e Assinaturas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    if (!localStorage.getItem("energiaia_session")) {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <i data-lucide="zap"></i>
+      <span>Energia.IA</span>
+    </div>
+    <nav class="nav-menu">
+      <a href="../index.html" class="nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="equipamentos.html" class="nav-item"><i data-lucide="cpu"></i> Equipamentos</a>
+      <a href="analise.html" class="nav-item"><i data-lucide="brain-circuit"></i> Análise Inteligente</a>
+      <a href="simulacao.html" class="nav-item"><i data-lucide="sliders"></i> Simulação</a>
+      <a href="alertas.html" class="nav-item"><i data-lucide="bell-ring"></i> Alertas</a>
+      <a href="relatorios.html" class="nav-item"><i data-lucide="file-bar-chart-2"></i> Relatórios</a>
+      <a href="planos.html" class="nav-item active"><i data-lucide="credit-card"></i> Planos</a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>Porto de Suape — PE</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="system-status">
+        <span class="status-dot"></span>
+        <span>Planos Sob Medida (Hardware IIoT Incluso) — Suape</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="user-name" id="session-user-name">Gestor de Operações</span>
+          <span class="user-role" id="session-user-role">Supervisão Elétrica</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="logoutUser(true)" title="Sair do sistema">
+          <i data-lucide="log-out"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content-header">
+      <h1>Planos e Assinaturas Energia.IA</h1>
+      <p>Planos sob medida com kits IIoT inclusos, alertas em tempo real, IA prescritiva e relatórios ESG para sua planta em Suape</p>
+    </div>
+
+    <div id="plan-feedback" class="auth-feedback success" style="display: none;"></div>
+
+    <!-- Cards dos 3 Planos -->
+    <section class="plans-grid">
+      <!-- Plano 1: Básico • IIoT Essencial -->
+      <div class="plan-card" id="plan-card-starter">
+        <div class="plan-header">
+          <span class="plan-tier-badge">IIoT Essencial</span>
+          <h3>Básico • IIoT Essencial</h3>
+          <div class="plan-price">
+            <span class="currency">R$</span>
+            <span class="amount">1.090,00</span>
+            <span class="period">/ mês</span>
+          </div>
+        </div>
+
+        <div class="plan-section">
+          <h4>Franquia &amp; Hardware Inclusos</h4>
+          <ul class="plan-features">
+            <li><i data-lucide="cpu"></i> 2 kits IIoT inclusos</li>
+            <li><i data-lucide="bell-ring"></i> Alertas de consumo em tempo real</li>
+            <li><i data-lucide="check"></i> 300 mil leituras IoT / mês</li>
+            <li><i data-lucide="check"></i> Histórico de 30 dias</li>
+          </ul>
+        </div>
+
+        <div class="plan-section">
+          <h4>Recursos &amp; Limitações</h4>
+          <ul class="plan-features muted-list">
+            <li><i data-lucide="x" class="icon-no"></i> Sem IA prescritiva completa, Digital Twin 3D e ESG</li>
+            <li><i data-lucide="mail"></i> Suporte por e-mail (48h)</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn-outline plan-btn" onclick="selectPlan('Básico • IIoT Essencial')">
+          Selecionar Básico
+        </button>
+      </div>
+
+      <!-- Plano 2: Profissional • Mais Escolhido -->
+      <div class="plan-card featured" id="plan-card-pro">
+        <div class="plan-popular-tag">Mais Escolhido</div>
+        <div class="plan-header">
+          <span class="plan-tier-badge pro">Mais Escolhido</span>
+          <h3>Profissional • Mais Escolhido</h3>
+          <div class="plan-price">
+            <span class="currency">R$</span>
+            <span class="amount">2.690,00</span>
+            <span class="period">/ mês</span>
+          </div>
+        </div>
+
+        <div class="plan-section">
+          <h4>Franquia &amp; Hardware Inclusos</h4>
+          <ul class="plan-features">
+            <li><i data-lucide="cpu"></i> 6 kits IIoT inclusos</li>
+            <li><i data-lucide="brain-circuit"></i> IA prescritiva completa</li>
+            <li><i data-lucide="check"></i> 1,5 milhão leituras IoT / mês</li>
+            <li><i data-lucide="check"></i> Histórico de 12 meses</li>
+          </ul>
+        </div>
+
+        <div class="plan-section">
+          <h4>Principais Recursos</h4>
+          <ul class="plan-features">
+            <li><i data-lucide="sparkles"></i> Diagnóstico preditivo e alertas priorizados</li>
+            <li><i data-lucide="sparkles"></i> Recomendações de eficiência e previsão de gastos</li>
+            <li><i data-lucide="message-square"></i> Suporte via chat (12h)</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn-primary plan-btn" onclick="selectPlan('Profissional • Mais Escolhido')">
+          Assinar Profissional
+        </button>
+      </div>
+
+      <!-- Plano 3: Corporativo • Suape Full -->
+      <div class="plan-card enterprise" id="plan-card-enterprise">
+        <div class="plan-header">
+          <span class="plan-tier-badge ent">Suape Full</span>
+          <h3>Corporativo • Suape Full</h3>
+          <div class="plan-price">
+            <span class="currency">R$</span>
+            <span class="amount">5.990,00</span>
+            <span class="period">/ mês</span>
+          </div>
+        </div>
+
+        <div class="plan-section">
+          <h4>Franquia &amp; Hardware Inclusos</h4>
+          <ul class="plan-features">
+            <li><i data-lucide="cpu"></i> 16 kits IIoT inclusos</li>
+            <li><i data-lucide="layers"></i> Digital Twin 3D e ESG</li>
+            <li><i data-lucide="check"></i> 7,5 milhões leituras IoT / mês</li>
+            <li><i data-lucide="server"></i> Nuvem dedicada e API Aberta ERP</li>
+          </ul>
+        </div>
+
+        <div class="plan-section">
+          <h4>Principais Recursos</h4>
+          <ul class="plan-features">
+            <li><i data-lucide="cpu"></i> Simulação Digital Twin 3D (risco zero)</li>
+            <li><i data-lucide="file-bar-chart-2"></i> Relatórios e auditoria ESG completos</li>
+            <li><i data-lucide="headset"></i> Suporte 24/7 + Gerente dedicado</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn-outline plan-btn" onclick="selectPlan('Corporativo • Suape Full')">
+          Solicitar Corporativo
+        </button>
+      </div>
+    </section>
+
+    <!-- Tabela Comparativa Completa -->
+    <section class="section-block" style="margin-top: 32px;">
+      <h2>Comparativo Detalhado de Franquias e Paywalls</h2>
+      <div class="card table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Plano</th>
+              <th>Mensalidade</th>
+              <th>Franquia Inclusa</th>
+              <th>Principais Recursos &amp; Paywalls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Básico • IIoT Essencial</strong></td>
+              <td><strong>R$ 1.090,00 / mês</strong></td>
+              <td>
+                • 2 kits IIoT inclusos<br>
+                • Alertas de consumo<br>
+                • 300 mil leituras IoT / mês<br>
+                • Histórico de 30 dias
+              </td>
+              <td>
+                Sem IA prescritiva completa, Digital Twin 3D e ESG.<br>
+                Suporte por e-mail (48h).
+              </td>
+            </tr>
+            <tr>
+              <td><strong class="green-text">Profissional • Mais Escolhido</strong></td>
+              <td><strong>R$ 2.690,00 / mês</strong></td>
+              <td>
+                • 6 kits IIoT inclusos<br>
+                • IA prescritiva completa<br>
+                • 1,5 milhão leituras IoT / mês<br>
+                • Histórico de 12 meses
+              </td>
+              <td>
+                Diagnóstico preditivo, alertas priorizados e previsão de gastos.<br>
+                Suporte via chat (12h).
+              </td>
+            </tr>
+            <tr>
+              <td><strong style="color: #60A5FA;">Corporativo • Suape Full</strong></td>
+              <td><strong>R$ 5.990,00 / mês</strong></td>
+              <td>
+                • 16 kits IIoT inclusos<br>
+                • Digital Twin 3D e ESG<br>
+                • 7,5 milhões leituras IoT / mês<br>
+                • Nuvem dedicada e API ERP
+              </td>
+              <td>
+                Simulação Digital Twin 3D (risco zero), relatórios ESG e auditoria.<br>
+                Suporte 24/7 + Gerente dedicado.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="plan-footnote">* Todos os planos incluem hardware IIoT sob medida para a planta operacional no Complexo de Suape.</p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    lucide.createIcons();
+    loadUserSession();
+    initSelectedPlan();
+  </script>
+</body>
+</html>
